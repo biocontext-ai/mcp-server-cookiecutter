@@ -1,3 +1,7 @@
+# /// script
+# dependencies = ["cookiecutter"]
+# ///
+
 import os
 import shutil
 
