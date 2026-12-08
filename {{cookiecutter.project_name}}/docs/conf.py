@@ -58,6 +58,15 @@ extensions = [
     "autoapi.extension",
 ]
 autoapi_dirs = ['../src/{{cookiecutter.__package_name_underscore}}']
+# The defaults without "imported-members": the package re-exports the `mcp` object, which clashes with the `mcp` module.
+autoapi_options = [
+    "members",
+    "undoc-members",
+    "private-members",
+    "show-inheritance",
+    "show-module-summary",
+    "special-members",
+]
 autosummary_generate = True
 autodoc_member_order = "groupwise"
 default_role = "literal"
@@ -125,4 +134,5 @@ nitpick_ignore = [
     # If building the documentation fails because of a missing link that is outside your control,
     # you can add an exception to this list.
     #     ("py:class", "igraph.Graph"),
+    ("py:class", "fastmcp.FastMCP"),  # FastMCP does not publish a Sphinx inventory
 ]
