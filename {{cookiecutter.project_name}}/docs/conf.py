@@ -57,7 +57,7 @@ extensions = [
     "sphinxext.opengraph",
     "autoapi.extension",
 ]
-autoapi_dirs = ['../src/{{cookiecutter.__package_name_underscore}}']
+autoapi_dirs = ["../src/{{cookiecutter.__package_name_underscore}}"]
 # The defaults without "imported-members": the package re-exports the `mcp` object, which clashes with the `mcp` module.
 autoapi_options = [
     "members",
