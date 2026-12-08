@@ -9,4 +9,4 @@ echo "Template: $TEMPLATE_DIR"
 echo "Output directory: $OUTPUT_DIR"
 echo ""
 
-uv run --with cookiecutter cookiecutter "$TEMPLATE_DIR" --output-dir="$OUTPUT_DIR"
+uvx cookiecutter "$TEMPLATE_DIR" --output-dir="$OUTPUT_DIR"
