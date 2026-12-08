@@ -25,7 +25,7 @@ dependencies = [
   # for debug logging (referenced from the issue template)
   # "session-info2",
   "click",
-  "fastmcp",
+  "fastmcp>=3",
 ]
 optional-dependencies.dev = [
   "pre-commit",
