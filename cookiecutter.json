@@ -1,7 +1,7 @@
 {
     "project_name": "project-name",
     "package_name": "{{ cookiecutter.project_name|lower }}",
-    "__package_name_underscore": "{{ cookiecutter.package_name|lower|replace('-', '_') }}",
+    "__package_name_underscore": "{{ cookiecutter.package_name|replace('-', '_') }}",
     "project_description": "A very interesting piece of code",
     "author_full_name": "Your Name",
     "author_email": "yourname@example.com",
