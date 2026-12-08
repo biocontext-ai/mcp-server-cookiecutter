@@ -7,5 +7,5 @@
 :maxdepth: 2
 :glob:
 
-autoapi/{{cookiecutter.package_name}}/index
+autoapi/{{cookiecutter.__package_name_underscore}}/index
 ```

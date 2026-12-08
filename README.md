@@ -26,7 +26,7 @@ We recommend that you publish your MCP server through [PyPi](https://pypi.org) s
 With the setup of this cookiecutter, users will be able to simple run your MCP server with:
 
 ```bash
-uvx your_package_name
+uvx your-package-name
 ```
 
 To include it in one of various clients that supports the `mcp.json` standard, please use:
@@ -36,7 +36,7 @@ To include it in one of various clients that supports the `mcp.json` standard, p
   "mcpServers": {
     "server-name": {
       "command": "uvx",
-      "args": ["your_package_name"],
+      "args": ["your-package-name"],
       "env": {
         "UV_PYTHON": "3.12" // or required version
       }

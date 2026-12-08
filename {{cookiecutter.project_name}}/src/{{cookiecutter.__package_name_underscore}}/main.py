@@ -36,13 +36,13 @@ def run_app(
     To specify to transform method of the MCP server, set "-e/--env" or the MCP_TRANSPORT environment variable, which defaults to "stdio".
     """
     if version is True:
-        from {{cookiecutter.package_name}} import __version__
+        from {{cookiecutter.__package_name_underscore}} import __version__
         click.echo(__version__)
         sys.exit(0)
 
     logger = logging.getLogger(__name__)
 
-    from {{cookiecutter.package_name}}.mcp import mcp
+    from {{cookiecutter.__package_name_underscore}}.mcp import mcp
 
     if environment == EnvironmentType.DEVELOPMENT:
         logger.info("Starting MCP server (DEVELOPMENT mode)")

@@ -1,4 +1,4 @@
-from {{cookiecutter.package_name}}.mcp import mcp
+from {{cookiecutter.__package_name_underscore}}.mcp import mcp
 
 
 @mcp.tool

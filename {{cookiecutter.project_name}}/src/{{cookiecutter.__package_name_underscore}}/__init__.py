@@ -1,7 +1,7 @@
 from importlib.metadata import version
 
-from {{cookiecutter.package_name}}.main import run_app
-from {{cookiecutter.package_name}}.mcp import mcp
+from {{cookiecutter.__package_name_underscore}}.main import run_app
+from {{cookiecutter.__package_name_underscore}}.mcp import mcp
 
 __version__ = version("{{cookiecutter.package_name}}")
 
