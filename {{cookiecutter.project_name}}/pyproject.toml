@@ -56,11 +56,12 @@ optional-dependencies.test = [
 urls.Documentation = "https://{{ cookiecutter.project_name }}.readthedocs.io/"
 urls.Homepage = "https://github.com/{{ cookiecutter.github_user }}/{{ cookiecutter.github_repo }}"
 urls.Source = "https://github.com/{{ cookiecutter.github_user }}/{{ cookiecutter.github_repo }}"
-
-scripts.{{ cookiecutter.package_name }} = "{{ cookiecutter.package_name }}.main:run_app"
+{% for command in [cookiecutter.package_name|slugify, cookiecutter.__package_name_underscore, cookiecutter.package_name]|unique(case_sensitive=true) %}
+scripts.{{ command }} = "{{ cookiecutter.__package_name_underscore }}.main:run_app"
+{%- endfor %}
 
 [tool.hatch.build.targets.wheel]
-packages = [ "src/{{ cookiecutter.package_name }}" ]
+packages = [ "src/{{ cookiecutter.__package_name_underscore }}" ]
 
 
 [tool.hatch.envs.default]
@@ -144,7 +145,7 @@ addopts = [
 ]
 
 [tool.coverage.run]
-source = [ "src/{{ cookiecutter.package_name }}" ]
+source = [ "src/{{ cookiecutter.__package_name_underscore }}" ]
 omit = [
   "*/tests/test_*.py",
 ]

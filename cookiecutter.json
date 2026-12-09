@@ -1,6 +1,7 @@
 {
     "project_name": "project-name",
-    "package_name": "{{ cookiecutter.project_name|lower|replace('-', '_') }}",
+    "package_name": "{{ cookiecutter.project_name|lower }}",
+    "__package_name_underscore": "{{ cookiecutter.package_name|replace('-', '_') }}",
     "project_description": "A very interesting piece of code",
     "author_full_name": "Your Name",
     "author_email": "yourname@example.com",
@@ -21,7 +22,7 @@
     ],
     "__prompts__": {
         "project_name": "Your project’s name",
-        "package_name": "If the Python package name differs from the project name, edit it now",
+        "package_name": "If the Python package name differs from the project name, edit it now (hyphens are allowed and become underscores in imports)",
         "project_description": "A short one-line description of what your project does",
         "author_full_name": "Your complete name",
         "author_email": "The e-mail address your package’s users can contact you under",

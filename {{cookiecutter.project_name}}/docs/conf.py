@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 
 # NOTE: If you installed your project in editable mode, this might be stale.
 #       If this is the case, reinstall it to refresh the metadata
-info = metadata("{{cookiecutter.project_name}}")
+info = metadata("{{cookiecutter.package_name}}")
 project_name = info["Name"]
 author = info["Author"]
 copyright = f"{datetime.now():%Y}, {author}."
@@ -36,7 +36,7 @@ needs_sphinx = "4.0"
 html_context = {
     "display_github": True,  # Integrate GitHub
     "github_user": "{{cookiecutter.github_user}}",
-    "github_repo": {% if cookiecutter.project_name == cookiecutter.github_repo %}project_name{% else %}"{{cookiecutter.github_repo}}"{% endif %},
+    "github_repo": "{{cookiecutter.github_repo}}",
     "github_version": "main",
     "conf_py_path": "/docs/",
 }
@@ -57,7 +57,16 @@ extensions = [
     "sphinxext.opengraph",
     "autoapi.extension",
 ]
-autoapi_dirs = ['../src/{{cookiecutter.project_name}}']
+autoapi_dirs = ["../src/{{cookiecutter.__package_name_underscore}}"]
+# The defaults without "imported-members": the package re-exports the `mcp` object, which clashes with the `mcp` module.
+autoapi_options = [
+    "members",
+    "undoc-members",
+    "private-members",
+    "show-inheritance",
+    "show-module-summary",
+    "special-members",
+]
 autosummary_generate = True
 autodoc_member_order = "groupwise"
 default_role = "literal"
@@ -125,4 +134,5 @@ nitpick_ignore = [
     # If building the documentation fails because of a missing link that is outside your control,
     # you can add an exception to this list.
     #     ("py:class", "igraph.Graph"),
+    ("py:class", "fastmcp.FastMCP"),  # FastMCP does not publish a Sphinx inventory
 ]
